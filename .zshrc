@@ -71,7 +71,7 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#a6a6a6"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(aliases docker docker-compose dotnet npm nvm vscode git zsh-autosuggestions zsh-syntax-highlighting yarn rust)
+plugins=(aliases docker docker-compose dotnet npm nvm vscode git zsh-autosuggestions zsh-syntax-highlighting yarn rust pnpm)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -133,3 +133,11 @@ export PATH=$PATH:/snap/bin
 export PATH="$PATH:$/HOME/.dotnet/tools"
 export PATH="$HOME/.fzf/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
+
+# pnpm
+export PNPM_HOME="/home/santihs/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end

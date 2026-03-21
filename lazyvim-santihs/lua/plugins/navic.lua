@@ -1,13 +1,19 @@
 return {
   "SmiteshP/nvim-navic",
-  lazy = true,
+  lazy = false,
   init = function()
     vim.g.navic_silence = true
-    require("lazyvim.util").lsp.on_attach(function(client, buffer)
-      if client.supports_method("textDocument/documentSymbol") then
-        require("nvim-navic").attach(client, buffer)
-      end
-    end)
+  end,
+  config = function()
+    vim.api.nvim_create_autocmd("LspAttach", {
+      callback = function(args)
+        local buffer = args.buf
+        local client = vim.lsp.get_client_by_id(args.data.client_id)
+        if client and client.supports_method("textDocument/documentSymbol") then
+          require("nvim-navic").attach(client, buffer)
+        end
+      end,
+    })
   end,
   opts = function()
     return {
