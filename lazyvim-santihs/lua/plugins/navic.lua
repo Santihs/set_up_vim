@@ -9,7 +9,7 @@ return {
       callback = function(args)
         local buffer = args.buf
         local client = vim.lsp.get_client_by_id(args.data.client_id)
-        if client and client.supports_method("textDocument/documentSymbol") then
+        if client and client:supports_method("textDocument/documentSymbol") then
           require("nvim-navic").attach(client, buffer)
         end
       end,
