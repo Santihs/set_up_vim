@@ -1,6 +1,14 @@
 # set_up_vim
 
-Neovim (LazyVim) setup for Debian and Windows, with C# / .NET support.
+![Neovim](https://img.shields.io/badge/Neovim-0.13.0-57A143?style=flat-square&logo=neovim&logoColor=white)
+![LazyVim](https://img.shields.io/badge/LazyVim-16.1.0-2e7de9?style=flat-square)
+![Node](https://img.shields.io/badge/Node-26-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+![Platforms](https://img.shields.io/badge/platforms-Debian%20%7C%20Windows-555?style=flat-square)
+
+My editor and terminal setup for Debian and Windows: Neovim (LazyVim), IdeaVim, Zsh, PowerShell prompt and Warp theme.
+
+Language support in Neovim: TypeScript/JavaScript, JSON, Lua and C#.
 
 ## Versions
 
@@ -10,11 +18,11 @@ Checked on Debian 13, 2026-12-29.
 |---|---|---|
 | Neovim | 0.13.0 | 0.12.0 (`roslyn.nvim`, `nvim-treesitter`) |
 | LazyVim | 16.1.0 | |
-| .NET SDK | 10.0.405 | 10 |
-| roslyn-language-server | 5.13.0 (prerelease) | |
-| tree-sitter-cli | 0.27.3 | 0.26.1 |
-| Node | 24 | |
 | Git | 2.47.3 | 2.19 |
+| Node (with npm) | 26 | |
+| tree-sitter-cli | 0.27.3 | 0.26.1 |
+| .NET SDK (C# only) | 10.0.405 | 10 |
+| roslyn-language-server (C# only) | 5.13.0 (prerelease) | |
 
 Plugin versions are pinned in `lazyvim-santihs/lazy-lock.json`. Windows steps below are **not tested yet**.
 
@@ -38,19 +46,13 @@ LunarVim (`lvim`, `lvimv2.0`) is no longer used.
 sudo apt-get update
 sudo apt-get install -y git curl tar unzip build-essential ripgrep fd-find fzf
 
-# .NET 10 SDK
-wget https://packages.microsoft.com/config/debian/13/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
-sudo dpkg -i packages-microsoft-prod.deb
-rm packages-microsoft-prod.deb
-sudo apt-get update && sudo apt-get install -y dotnet-sdk-10.0
-
 # Neovim (the apt package is too old)
 curl -LO https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz
 sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz
 sudo ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
 ```
 
-Install Node 24 with [nvm](https://github.com/nvm-sh/nvm) and a [Nerd Font](https://www.nerdfonts.com/).
+Install Node 26 with [nvm](https://github.com/nvm-sh/nvm) and a [Nerd Font](https://www.nerdfonts.com/).
 
 Config:
 
@@ -64,7 +66,6 @@ cp -r lazyvim-santihs ~/.config/nvim
 ```powershell
 winget install Neovim.Neovim
 winget install Git.Git
-winget install Microsoft.DotNet.SDK.10
 winget install OpenJS.NodeJS.LTS
 winget install BurntSushi.ripgrep.MSVC
 winget install sharkdp.fd
@@ -83,30 +84,49 @@ Prompt and aliases: see [oh-my-posh/README.md](oh-my-posh/README.md).
 
 ## After install (both)
 
-```bash
-dotnet tool install -g roslyn-language-server --prerelease
-```
-
 Open `nvim` and wait for plugins to install. Then:
 
 - `:checkhealth` to find missing tools
 - `:MasonInstall tree-sitter-cli` if it reports an old `tree-sitter-cli`
 
-## C# / .NET
+## Languages
 
-`lua/plugins/csharp.lua` uses [roslyn.nvim](https://github.com/seblyng/roslyn.nvim). Open a `.cs` file inside a project (`.csproj` or `.sln`) and wait for "Roslyn project initialization complete".
+| Language | Server | Installed by |
+|---|---|---|
+| TypeScript, JavaScript | `vtsls` | Mason, automatic (needs npm) |
+| JSON | `json-lsp` | Mason, automatic (needs npm) |
+| Lua | `lua_ls` | Mason, automatic |
+| C# | [roslyn.nvim](https://github.com/seblyng/roslyn.nvim) | manual, below |
 
-| Key | Action |
-|---|---|
-| `gd` | go to definition |
-| `K` | docs |
-| `<leader>ca` | code actions |
-| `<F2>` | rename |
+Common keys: `gd` definition, `K` docs, `<leader>ca` code actions, `<F2>` rename.
+
+### C# (optional)
+
+Install the .NET 10 SDK.
+
+Debian 13:
+
+```bash
+wget https://packages.microsoft.com/config/debian/13/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+sudo dpkg -i packages-microsoft-prod.deb
+rm packages-microsoft-prod.deb
+sudo apt-get update && sudo apt-get install -y dotnet-sdk-10.0
+```
+
+Windows: `winget install Microsoft.DotNet.SDK.10`
+
+Then, on both:
+
+```bash
+dotnet tool install -g roslyn-language-server --prerelease
+```
+
+Open a `.cs` file inside a project (`.csproj` or `.sln`) and wait for "Roslyn project initialization complete".
 
 ## Update
 
 - Plugins: `:Lazy update`
-- Language server: `dotnet tool update -g roslyn-language-server --prerelease`
+- C# server: `dotnet tool update -g roslyn-language-server --prerelease`
 - Save to repo: `./copy.sh` (Linux) or `.\copy.ps1` (Windows), review `git diff`, commit
 
 `copy.sh` also copies `~/.zshrc`: check the diff for secrets before committing.
