@@ -130,7 +130,7 @@ compdef _dotnet_zsh_complete dotnet
 export PATH=$HOME/.local/bin:$PATH
 export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
 export PATH=$PATH:/snap/bin
-export PATH="$PATH:$/HOME/.dotnet/tools"
+export PATH="$PATH:$HOME/.dotnet/tools"
 export PATH="$HOME/.fzf/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
 
@@ -141,3 +141,16 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
+
+
+# bun completions
+[ -s "/home/santihs/.bun/_bun" ] && source "/home/santihs/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+# opencode
+export PATH=/home/santihs/.opencode/bin:$PATH
+eval "$(direnv hook zsh)"
+export QUIRON_VOICE_THRESHOLD=0.01
